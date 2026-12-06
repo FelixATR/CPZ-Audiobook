@@ -22,7 +22,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, Callable
 
-from .config import RESUME_SMART_REWIND_SEC, SPEED_DEFAULT, SPEED_MAX, SPEED_MIN
+from .config import RESUME_SMART_REWIND_SEC, SPEED_DEFAULT, SPEED_MAX, SPEED_MIN, get_data_dir
 from .library import Audiobook, Chapter
 from .state import BookProgress
 
@@ -117,14 +117,9 @@ class MpvPlayer:
             return False
 
         self.stop()
-        sock_dir = Path(tempfile.gettempdir()) / f"cz-ab-{os.getpid()}"
-        sock_dir.mkdir(parents=True, exist_ok=True)
+        sock_dir = Path(tempfile.mkdtemp(prefix="cz-ab-"))
+        os.chmod(sock_dir, 0o700)
         self._sock_path = sock_dir / "mpv.sock"
-        if self._sock_path.exists():
-            try:
-                self._sock_path.unlink()
-            except OSError:
-                pass
 
         cmd = [
             self._mpv_bin,
@@ -144,7 +139,7 @@ class MpvPlayer:
             "--keep-open=no",
             f"--input-ipc-server={self._sock_path}",
         ]
-        stderr_log = Path(tempfile.gettempdir()) / "cz-audiobook-mpv.log"
+        stderr_log = get_data_dir() / "mpv.log"
         try:
             self._stderr_fh = open(stderr_log, "wb")
             self._proc = subprocess.Popen(

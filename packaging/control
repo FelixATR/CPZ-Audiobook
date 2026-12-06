@@ -1,7 +1,7 @@
 Package: cz-audiobook
-Version: 0.1.1-m5stack1
+Version: 0.1.2-m5stack1
 Architecture: arm64
-Maintainer: FelixATR <10196949+FelixATR@users.noreply.github.com>
+Maintainer: Felix Atter <10196949+FelixATR@users.noreply.github.com>
 Section: APPLaunch
 Priority: optional
 Homepage: https://github.com/FelixATR/CPZ-Audiobook

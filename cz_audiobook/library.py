@@ -168,9 +168,11 @@ def _parse_m4b_chpl_chapters(path: Path) -> list[Chapter]:
         return []
 
 
-def _walk_mp4_boxes(fh, start: int, end: int, path: Path) -> list[Chapter]:
+def _walk_mp4_boxes(fh, start: int, end: int, path: Path, depth: int = 0) -> list[Chapter]:
     import struct
 
+    if depth > 8:
+        return []
     containers = {b"moov", b"udta", b"meta"}
     pos = start
     while pos + 8 <= end:
@@ -197,7 +199,7 @@ def _walk_mp4_boxes(fh, start: int, end: int, path: Path) -> list[Chapter]:
             return _decode_chpl_atom(fh, payload_start, payload_end, path)
         if box_type in containers:
             inner_start = payload_start + (4 if box_type == b"meta" else 0)
-            found = _walk_mp4_boxes(fh, inner_start, payload_end, path)
+            found = _walk_mp4_boxes(fh, inner_start, payload_end, path, depth + 1)
             if found:
                 return found
         pos = payload_end
@@ -233,6 +235,8 @@ def _decode_chpl_atom(fh, start: int, end: int, path: Path) -> list[Chapter]:
         offset += 8
         title_len = data[offset]
         offset += 1
+        if offset + title_len > len(data):
+            break
         title_raw = data[offset : offset + title_len]
         offset += title_len
         title = title_raw.decode("utf-8", errors="replace").strip() or f"Chapter {idx + 1}"
@@ -263,7 +267,8 @@ def _probe_single_file_chapters(path: Path) -> tuple[list[Chapter], float]:
                     "-print_format", "json",
                     "-show_chapters",
                     "-show_entries", "format=duration",
-                    str(path),
+                    "--",
+                    str(path.resolve()),
                 ],
                 capture_output=True,
                 text=True,

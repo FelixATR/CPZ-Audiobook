@@ -8,4 +8,7 @@ if [ -z "${XDG_RUNTIME_DIR:-}" ]; then
         export XDG_RUNTIME_DIR="/run/user/$UID_NUM"
     fi
 fi
-exec python3 "$APP_ROOT/run.py" --backend fbdev "$@" 2>>/tmp/cz-audiobook.log
+LOG_DIR="${XDG_DATA_HOME:-$HOME/.local/share}/cz-audiobook"
+mkdir -p "$LOG_DIR"
+chmod 700 "$LOG_DIR" 2>/dev/null || true
+exec python3 "$APP_ROOT/run.py" --backend fbdev "$@" 2>>"$LOG_DIR/app.log"

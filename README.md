@@ -112,10 +112,10 @@ See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for the RAM budget, `progress.j
 
 ## Troubleshooting
 
-- Startup or runtime errors are logged to `/tmp/cz-audiobook.log`.
-- Audio engine (`mpv`) diagnostics are logged to `/tmp/cz-audiobook-mpv.log`.
+- Startup or runtime errors are logged to `~/.local/share/cz-audiobook/app.log`.
+- Audio engine (`mpv`) diagnostics are logged to `~/.local/share/cz-audiobook/mpv.log`.
 - If a USB drive isn't listed, verify the CardputerZero left-side **USB Switch** is slid **right / down (Host mode)**, then open **Storage / USB (`6`) → Mount USB Flash Drive**.
 
-## License
+## Author & License
 
-[MIT](LICENSE)
+Developed by **Felix Atter** ([FelixATR](https://github.com/FelixATR)). Licensed under the [MIT License](LICENSE).

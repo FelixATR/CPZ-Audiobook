@@ -7,7 +7,7 @@ from pathlib import Path
 
 APP_NAME = "Audiobook"
 APP_SLUG = "cz-audiobook"
-APP_VERSION = "0.1.0"
+APP_VERSION = "0.1.2"
 
 # CardputerZero 1.9" IPS LCD native resolution (landscape)
 SCREEN_W = 320
