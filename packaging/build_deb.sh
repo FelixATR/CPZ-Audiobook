@@ -19,24 +19,27 @@ if [ ! -f "$ROOT/assets/cz-audiobook.png" ]; then
     python3 "$ROOT/packaging/generate_icon.py" "$ROOT/assets/cz-audiobook.png"
 fi
 
-# Package metadata + postinst (also grant video group write access to backlight for battery sleep)
+# Package metadata + postinst + tmpfiles.d rule (grant video group write access
+# to LCD backlight for battery sleep without using disallowed udev RUN+= rules)
 cp "$ROOT/packaging/control" "$STAGE/DEBIAN/control"
-mkdir -p "$STAGE/etc/udev/rules.d"
-cat > "$STAGE/etc/udev/rules.d/99-cz-audiobook-backlight.rules" <<'EOF'
-ACTION=="add", SUBSYSTEM=="backlight", RUN+="/bin/chgrp video /sys/class/backlight/%k/brightness /sys/class/backlight/%k/bl_power", RUN+="/bin/chmod g+w /sys/class/backlight/%k/brightness /sys/class/backlight/%k/bl_power"
+mkdir -p "$STAGE/usr/lib/tmpfiles.d"
+cat > "$STAGE/usr/lib/tmpfiles.d/cz-audiobook.conf" <<'EOF'
+# Grant video group write access to LCD backlight controls for battery-saving screen sleep
+z /sys/class/backlight/*/brightness 0664 root video -
+z /sys/class/backlight/*/bl_power   0664 root video -
 EOF
 cat > "$STAGE/DEBIAN/postinst" <<'EOF'
 #!/bin/sh
 set -e
+if command -v systemd-tmpfiles >/dev/null 2>&1; then
+    systemd-tmpfiles --create /usr/lib/tmpfiles.d/cz-audiobook.conf >/dev/null 2>&1 || true
+fi
 for bl in /sys/class/backlight/*; do
     [ -d "$bl" ] || continue
     chgrp video "$bl/brightness" 2>/dev/null || true
     chmod g+w "$bl/brightness" 2>/dev/null || true
     [ -e "$bl/bl_power" ] && chgrp video "$bl/bl_power" 2>/dev/null && chmod g+w "$bl/bl_power" 2>/dev/null || true
 done
-if command -v udevadm >/dev/null 2>&1; then
-    udevadm control --reload-rules >/dev/null 2>&1 || true
-fi
 if command -v systemctl >/dev/null 2>&1; then
     systemctl restart APPLaunch.service >/dev/null 2>&1 || true
 fi

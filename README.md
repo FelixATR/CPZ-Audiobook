@@ -71,6 +71,14 @@ sudo apt-get install -y ./cz-audiobook_*_arm64.deb
 
 Once installed, **Audiobook** appears directly on the CardputerZero HOME screen. Put `.m4b` files in `~/Audiobooks` or on a USB flash drive (with the USB Switch in **Host** mode).
 
+### Publishing to the CardputerZero AppStore (`cardputer.cc`)
+
+The repository includes [app-builder.json](app-builder.json) (share code `AUBK`), `256×256` icon, `320×170` screenshots, and a store-compliant `.deb` layout validated in CI (`python3 packaging/validate_store.py`). To submit a build:
+
+- **Web portal**: build `dist/cz-audiobook_*_arm64.deb` with `bash packaging/build_deb.sh` (or download it from GitHub Actions artifacts) and upload at [dev.cardputer.cc](https://dev.cardputer.cc).
+- **`czdev` CLI**: from this repo root, run `czdev publish --deb dist/cz-audiobook_*_arm64.deb` (from [CardputerZero/AppBuilder](https://github.com/CardputerZero/AppBuilder)).
+- *First release note*: new apps require posting a short video of the app running on a physical CardputerZero in the submission PR comments for maintainer review; subsequent version updates auto-merge.
+
 ---
 
 ## Controls

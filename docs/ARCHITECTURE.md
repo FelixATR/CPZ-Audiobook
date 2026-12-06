@@ -94,7 +94,7 @@ Listening progress is stored in `~/.local/share/cz-audiobook/progress.json`:
 Installed file layout on CardputerZero:
 
 ```text
-/etc/udev/rules.d/99-cz-audiobook-backlight.rules
+/usr/lib/tmpfiles.d/cz-audiobook.conf
 /usr/share/APPLaunch/
 ├── applications/cz-audiobook.desktop
 ├── bin/run-cz-audiobook
@@ -104,4 +104,4 @@ Installed file layout on CardputerZero:
     └── cz_audiobook/*.py
 ```
 
-The `postinst` script and udev rule grant the `video` group write access to `/sys/class/backlight/*/brightness` so `APPLaunch` (which runs under the user account rather than `root`) can turn off the LCD backlight during sleep.
+The `postinst` script and `systemd-tmpfiles` rule (`/usr/lib/tmpfiles.d/cz-audiobook.conf`) grant the `video` group write access to `/sys/class/backlight/*/brightness` so `APPLaunch` (which runs under the user account rather than `root`) can turn off the LCD backlight during sleep.
