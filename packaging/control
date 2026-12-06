@@ -1,0 +1,13 @@
+Package: cz-audiobook
+Version: 0.1.1-m5stack1
+Architecture: arm64
+Maintainer: FelixATR <10196949+FelixATR@users.noreply.github.com>
+Section: APPLaunch
+Priority: optional
+Homepage: https://github.com/FelixATR/CPZ-Audiobook
+Depends: python3, python3-pil, python3-evdev, mpv
+Recommends: pulseaudio-utils, bluez, udisks2, ffmpeg
+Description: Dedicated lightweight audiobook player for M5Stack CardputerZero
+ Battery-first, zero-database audiobook player supporting microSD and USB flash
+ drives, atomic JSON chapter/position resume, pitch-corrected speed up to 3.0x,
+ Bluetooth headphone controls, and automatic LCD backlight sleep.

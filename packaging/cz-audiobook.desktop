@@ -1,0 +1,6 @@
+[Desktop Entry]
+Name=Audiobook
+Exec=bin/run-cz-audiobook
+Terminal=false
+Icon=share/images/cz-audiobook.png
+Type=Application

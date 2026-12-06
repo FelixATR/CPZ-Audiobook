@@ -1,0 +1,11 @@
+#!/bin/sh
+set -eu
+APP_ROOT="/usr/share/APPLaunch/apps/cz-audiobook"
+export PYTHONPATH="$APP_ROOT"
+if [ -z "${XDG_RUNTIME_DIR:-}" ]; then
+    UID_NUM="$(id -u)"
+    if [ -d "/run/user/$UID_NUM" ]; then
+        export XDG_RUNTIME_DIR="/run/user/$UID_NUM"
+    fi
+fi
+exec python3 "$APP_ROOT/run.py" --backend fbdev "$@" 2>>/tmp/cz-audiobook.log
